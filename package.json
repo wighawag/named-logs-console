@@ -11,6 +11,9 @@
   ],
   "author": "Ronan Sandford",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com:wighawag/named-logs-console.git"
@@ -33,6 +36,7 @@
     "typescript": "^5.4.4"
   },
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "prepare": "set-defaults .vscode",
     "dev": "tsc -w -p tsconfig.json",
     "build:esm": "rimraf dist/esm && tsc -p tsconfig.json",
@@ -40,7 +44,8 @@
     "build:umd": "rimraf dist/umd && tsc -p tsconfig-umd.json && terser dist/umd/index.js -c -m -o dist/umd/index.js",
     "build:script-tag": "rimraf dist/script-tag && tsc -p tsconfig-script-tag.json && terser dist/script-tag/index.js -c -m -o dist/script-tag/index.js",
     "build": "run-s build:*",
-    "format": "prettier --check .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "format:fix": "prettier --write ."
   }
 }
